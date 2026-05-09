@@ -1,0 +1,849 @@
+# BGV Check Platform – Full Website Structure Blueprint
+
+## Project Overview
+
+A modern enterprise Background Verification (BGV) platform for:
+
+* Companies
+* HR Teams
+* Recruiters
+* Verification Admins
+* Internal Operations Team
+
+Main Goal:
+Manage candidate verification checks, payments, reports, invoices, company onboarding, bulk uploads, and admin operations in one centralized platform.
+
+---
+
+# Tech Stack Recommendation
+
+## Frontend
+
+* Angular 16+
+* Angular Material
+* Tailwind CSS
+* RxJS
+* NgRx (optional)
+* Chart.js / ApexCharts
+
+## Backend
+
+* Node.js + Express
+  OR
+* NestJS (Enterprise Recommended)
+
+## Database
+
+* PostgreSQL
+
+## Authentication
+
+* JWT Authentication
+* Role Based Access Control (RBAC)
+* MFA / OTP Login
+
+## Cloud & Deployment
+
+* Vercel / Netlify (Frontend)
+* Render / Railway / AWS (Backend)
+* Supabase / PostgreSQL DB
+
+---
+
+# User Roles
+
+## Super Admin
+
+Full platform control.
+
+## Organization Admin
+
+Manage company users and checks.
+
+## HR Manager
+
+Create candidate checks.
+
+## Verification Executive
+
+Process verification tasks.
+
+## Finance Team
+
+Invoices, wallet, transactions.
+
+## Candidate
+
+Upload documents and track status.
+
+---
+
+# Main Application Structure
+
+```text
+BGV Platform
+│
+├── Authentication
+├── Dashboard
+├── Companies
+├── User Management
+├── Candidate Management
+├── Verification Checks
+├── Pricing & Packages
+├── Wallet & Payments
+├── Transactions
+├── Invoices
+├── Reports & Analytics
+├── Bulk Upload
+├── Organization Structure
+├── Internal Settings
+├── Check Types
+├── Notifications
+├── Activity Logs
+├── Support Tickets
+└── System Settings
+```
+
+---
+
+# 1. Authentication Module
+
+## Pages
+
+* Login
+* Signup
+* Forgot Password
+* Reset Password
+* OTP Verification
+* MFA Verification
+
+## Features
+
+* JWT Login
+* Role Based Login
+* Remember Me
+* Session Management
+* Password Encryption
+
+---
+
+# 2. Dashboard Module
+
+## Dashboard Widgets
+
+### Summary Cards
+
+* Total Companies
+* Total Candidates
+* Pending Checks
+* Completed Checks
+* Failed Checks
+* Monthly Revenue
+* Wallet Balance
+* Total Transactions
+
+### Charts
+
+* Monthly Verification Trends
+* Revenue Analytics
+* Check Status Pie Chart
+* Candidate Activity
+
+### Recent Activities
+
+* Latest Candidates
+* Recent Transactions
+* Latest Invoices
+* Verification Updates
+
+### Quick Actions
+
+* Add Candidate
+* Start Verification
+* Bulk Upload
+* Add Wallet Amount
+* Generate Invoice
+
+---
+
+# 3. Companies Module
+
+## Features
+
+* Add Company
+* Edit Company
+* Delete Company
+* Activate/Deactivate Company
+* Company Wallet
+* Company Pricing Plan
+* Company Verification Usage
+
+## Company Details
+
+* Company Name
+* GST Number
+* Address
+* HR Contact
+* Email
+* Phone
+* Status
+* Wallet Balance
+* Active Checks
+
+## Sub Pages
+
+* Company Profile
+* Company Users
+* Company Transactions
+* Company Reports
+* Company Pricing
+
+---
+
+# 4. User Management Module
+
+## Features
+
+* Add User
+* Edit User
+* Delete User
+* Assign Role
+* Permission Management
+* User Status
+* Reset Password
+
+## Roles
+
+* Super Admin
+* HR Admin
+* Recruiter
+* Finance
+* Verification Executive
+
+## User Table Columns
+
+* Name
+* Email
+* Role
+* Company
+* Status
+* Last Login
+
+---
+
+# 5. Candidate Management Module
+
+## Candidate List
+
+* All Candidates
+* Pending Candidates
+* Completed Candidates
+* Rejected Candidates
+* In Progress Candidates
+
+## Candidate Features
+
+* Add Candidate
+* Edit Candidate
+* Upload Documents
+* Assign Checks
+* Candidate Timeline
+* Verification Status
+* Send Email/SMS
+
+## Candidate Profile Sections
+
+* Personal Info
+* Employment History
+* Education History
+* Address History
+* Uploaded Documents
+* Verification Reports
+* Comments
+
+---
+
+# 6. Verification Checks Module
+
+## Check Types
+
+### Identity Checks
+
+* Aadhaar Verification
+* PAN Verification
+* Passport Verification
+
+### Employment Checks
+
+* Previous Company Verification
+* HR Validation
+
+### Education Checks
+
+* College Verification
+* Degree Validation
+
+### Criminal Checks
+
+* Police Verification
+* Court Record Search
+
+### Address Checks
+
+* Physical Address Verification
+* Geo Verification
+
+### Financial Checks
+
+* Credit Verification
+* Bank Validation
+
+---
+
+## Verification Workflow
+
+```text
+Candidate Added
+      ↓
+Documents Uploaded
+      ↓
+Checks Assigned
+      ↓
+Verification In Progress
+      ↓
+Review & Approval
+      ↓
+Report Generated
+      ↓
+Completed
+```
+
+---
+
+# 7. Check Pricing Module
+
+## Features
+
+* Create Pricing Plans
+* Check Wise Pricing
+* Organization Wise Pricing
+* Bulk Pricing
+* Custom Packages
+
+## Pricing Table
+
+* Check Name
+* Base Price
+* Tax
+* Total Price
+* SLA Time
+
+## Package Examples
+
+* Basic BGV Package
+* Standard Package
+* Premium Package
+* Enterprise Package
+
+---
+
+# 8. Organization Structure Module
+
+## Features
+
+* Create Departments
+* Team Hierarchy
+* Branch Management
+* Region Management
+* Reporting Managers
+
+## Structure Example
+
+```text
+Organization
+│
+├── HR Department
+├── Operations Team
+├── Finance Team
+├── Verification Team
+└── Support Team
+```
+
+---
+
+# 9. Internal Settings Module
+
+## System Settings
+
+* Branding
+* Logo Upload
+* Theme Settings
+* Email Templates
+* SMS Templates
+* Workflow Rules
+* SLA Rules
+* Tax Configuration
+* Currency Settings
+* Notification Settings
+
+## Security Settings
+
+* MFA
+* Session Timeout
+* Password Policy
+* Login Restrictions
+
+---
+
+# 10. Invoice Module
+
+## Features
+
+* Auto Invoice Generation
+* Download PDF Invoice
+* GST Invoice
+* Invoice Status
+* Invoice Email
+* Recurring Billing
+
+## Invoice Fields
+
+* Invoice Number
+* Company Name
+* Date
+* Check Count
+* Tax
+* Total Amount
+* Payment Status
+
+---
+
+# 11. Reports Module
+
+## Reports Types
+
+* Candidate Reports
+* Verification Reports
+* Revenue Reports
+* Invoice Reports
+* User Activity Reports
+* SLA Reports
+* Company Usage Reports
+
+## Export Options
+
+* PDF
+* Excel
+* CSV
+
+## Filters
+
+* Date Range
+* Company
+* Check Type
+* Status
+* Executive
+
+---
+
+# 12. Bulk Upload Module
+
+## Features
+
+* Upload CSV/Excel
+* Bulk Candidate Creation
+* Bulk Verification Start
+* Error Validation
+* Upload History
+
+## Upload Flow
+
+```text
+Download Template
+      ↓
+Upload Excel
+      ↓
+Validate Data
+      ↓
+Preview Records
+      ↓
+Process Upload
+      ↓
+Success Report
+```
+
+---
+
+# 13. Wallet Module
+
+## Features
+
+* Add Wallet Amount
+* Wallet Recharge
+* Auto Deduction
+* Wallet History
+* Low Balance Alert
+
+## Wallet Transactions
+
+* Credit
+* Debit
+* Refund
+* Adjustment
+
+---
+
+# 14. Transaction List Module
+
+## Features
+
+* Transaction History
+* Filter Transactions
+* Export Transactions
+* Refund Management
+
+## Transaction Table
+
+* Transaction ID
+* Company
+* Amount
+* Payment Method
+* Status
+* Date
+
+---
+
+# 15. Pending Candidate Module
+
+## Features
+
+* Pending Verification Queue
+* SLA Tracking
+* Reminder Alerts
+* Escalation Rules
+
+## Status Types
+
+* Awaiting Documents
+* Awaiting Approval
+* In Verification
+* Delayed
+* Escalated
+
+---
+
+# 16. Checks Management Module
+
+## Features
+
+* Create New Check
+* Assign Verification Team
+* Set Priority
+* Track Progress
+* Add Notes
+* Attach Documents
+
+## Check Status
+
+* Pending
+* In Progress
+* Completed
+* Failed
+* On Hold
+
+---
+
+# 17. Notifications Module
+
+## Notifications
+
+* Email Alerts
+* SMS Alerts
+* In-App Notifications
+* Push Notifications
+
+## Trigger Events
+
+* Candidate Added
+* Verification Completed
+* Invoice Generated
+* Wallet Low Balance
+* Report Ready
+
+---
+
+# 18. Activity Logs Module
+
+## Features
+
+* User Activity Logs
+* Login History
+* System Logs
+* Audit Trails
+
+## Log Details
+
+* User Name
+* Action
+* Module
+* IP Address
+* Timestamp
+
+---
+
+# 19. Support Ticket Module
+
+## Features
+
+* Create Ticket
+* Assign Ticket
+* Ticket Status
+* Priority Levels
+* Internal Notes
+
+---
+
+# 20. API Integrations
+
+## Integrations
+
+* Aadhaar API
+* PAN Verification API
+* GST API
+* SMS Gateway
+* Email Service
+* Razorpay / Stripe
+* Document OCR API
+
+---
+
+# Recommended Dashboard Sidebar Structure
+
+```text
+Dashboard
+Companies
+User Management
+Candidates
+Verification Checks
+Pending Candidates
+Check Types
+Pricing
+Bulk Upload
+Reports
+Invoices
+Wallet
+Transactions
+Organization Structure
+Internal Settings
+Notifications
+Support
+Activity Logs
+Logout
+```
+
+---
+
+# Angular Folder Structure
+
+```text
+src/app
+│
+├── core
+├── shared
+├── auth
+├── dashboard
+├── companies
+├── users
+├── candidates
+├── checks
+├── pricing
+├── wallet
+├── transactions
+├── invoices
+├── reports
+├── settings
+├── notifications
+├── bulk-upload
+├── organization
+└── support
+```
+
+---
+
+# UI Design Style Recommendation
+
+## Theme
+
+* Dark Enterprise Theme
+* Blue + Purple Gradient
+* Glassmorphism Cards
+* Modern SaaS Dashboard
+* Clean Tables
+* Rounded Components
+* Smooth Animations
+
+## UI Components
+
+* Sidebar Navigation
+* Top Navbar
+* Analytics Cards
+* Data Tables
+* Filters
+* Modals
+* Step Forms
+* Status Chips
+* Progress Timelines
+
+---
+
+# Future Advanced Features
+
+## AI Features
+
+* AI Fraud Detection
+* AI Risk Score
+* Smart Report Summary
+* OCR Document Reading
+
+## Enterprise Features
+
+* Multi Tenant System
+* Workflow Automation
+* SLA Engine
+* Role Permission Matrix
+* White Label Platform
+* Multi Language Support
+
+---
+
+# Suggested Project Names
+
+* VerifySphere
+* TrustCheck Pro
+* SecureBGV
+* VerifyFlow
+* BGV360
+* CheckMatrix
+* VerifyX
+* TrustLoop
+* IntelliVerify
+* SafeHire
+
+---
+
+# Final Recommended Modules Priority
+
+## Phase 1
+
+* Authentication
+* Dashboard
+* Companies
+* User Management
+* Candidate Management
+* Verification Checks
+
+## Phase 2
+
+* Reports
+* Invoice
+* Wallet
+* Transactions
+* Bulk Upload
+
+## Phase 3
+
+* AI Features
+* OCR
+* Automation
+* Advanced Analytics
+* White Label
+
+---
+
+# Recommended Database Tables
+
+```text
+users
+companies
+candidates
+candidate_documents
+verification_checks
+check_types
+pricing_plans
+wallet_transactions
+transactions
+invoices
+reports
+notifications
+activity_logs
+support_tickets
+roles
+permissions
+settings
+```
+
+---
+
+# Recommended Admin Dashboard KPIs
+
+* Verification Success Rate
+* Average SLA Time
+* Monthly Revenue
+* Candidate Completion Rate
+* Active Companies
+* Failed Checks
+* Wallet Revenue
+* Pending Verification Count
+
+---
+
+# Recommended UI Pages Count
+
+| Module          | Approx Pages |
+| --------------- | ------------ |
+| Authentication  | 5            |
+| Dashboard       | 3            |
+| Companies       | 6            |
+| User Management | 5            |
+| Candidates      | 8            |
+| Checks          | 10           |
+| Reports         | 5            |
+| Wallet          | 4            |
+| Transactions    | 4            |
+| Settings        | 8            |
+| Invoices        | 4            |
+| Bulk Upload     | 3            |
+
+Total Approx Pages: 65+
+
+---
+
+# Final Architecture Flow
+
+```text
+Frontend (Angular)
+        ↓
+API Gateway
+        ↓
+Backend Services
+        ↓
+PostgreSQL Database
+        ↓
+External Verification APIs
+        ↓
+Reports & Notifications
+```
+
+---
+
+# Final Goal
+
+Build a scalable enterprise-level BGV SaaS platform with:
+
+* Multi company support
+* Secure verification workflows
+* Wallet billing system
+* Automated reports
+* Enterprise dashboard
+* Modern Angular UI
+* AI-ready architecture
