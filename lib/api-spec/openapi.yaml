@@ -1036,12 +1036,17 @@ components:
       properties:
         name:
           type: string
+        email:
+          type: string
+          format: email
         role:
           type: string
         status:
           type: string
         companyId:
           type: ["integer", "null"]
+        password:
+          type: string
 
     # Dashboard
     DashboardStats:

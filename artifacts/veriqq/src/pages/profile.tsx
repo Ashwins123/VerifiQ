@@ -1,12 +1,19 @@
+import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useUpdateUser } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Sun, Moon, User, Mail, Shield, Building2, Calendar } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import {
+  Sun, Moon, User, Mail, Shield, Building2, Calendar,
+  Pencil, Check, X, Lock, Eye, EyeOff,
+} from "lucide-react";
 
 const ROLE_LABELS: Record<string, string> = {
   super_admin: "Super Admin",
@@ -26,7 +33,83 @@ const ROLE_COLORS: Record<string, string> = {
   candidate: "bg-muted text-muted-foreground border-border",
 };
 
-function InfoRow({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
+function EditableField({
+  icon: Icon,
+  label,
+  value,
+  onSave,
+  type = "text",
+}: {
+  icon: React.ElementType;
+  label: string;
+  value: string;
+  onSave: (val: string) => Promise<void>;
+  type?: string;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(value);
+  const [loading, setLoading] = useState(false);
+
+  const handleSave = async () => {
+    if (draft.trim() === value) { setEditing(false); return; }
+    setLoading(true);
+    try {
+      await onSave(draft.trim());
+      setEditing(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setDraft(value);
+    setEditing(false);
+  };
+
+  return (
+    <div className="flex items-center gap-4 py-3 group">
+      <div className="w-8 h-8 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
+        <Icon className="w-4 h-4 text-primary" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-1">{label}</p>
+        {editing ? (
+          <div className="flex items-center gap-2">
+            <Input
+              type={type}
+              value={draft}
+              onChange={e => setDraft(e.target.value)}
+              className="h-8 text-sm bg-background/50"
+              autoFocus
+              onKeyDown={e => {
+                if (e.key === "Enter") handleSave();
+                if (e.key === "Escape") handleCancel();
+              }}
+            />
+            <Button size="icon" variant="ghost" className="h-8 w-8 text-emerald-500 hover:text-emerald-400" onClick={handleSave} disabled={loading}>
+              <Check className="w-4 h-4" />
+            </Button>
+            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive hover:text-destructive/80" onClick={handleCancel} disabled={loading}>
+              <X className="w-4 h-4" />
+            </Button>
+          </div>
+        ) : (
+          <p className="text-sm font-medium text-foreground truncate">{value || "—"}</p>
+        )}
+      </div>
+      {!editing && (
+        <button
+          onClick={() => { setDraft(value); setEditing(true); }}
+          className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground"
+        >
+          <Pencil className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ReadOnlyField({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
   return (
     <div className="flex items-center gap-4 py-3">
       <div className="w-8 h-8 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
@@ -40,9 +123,88 @@ function InfoRow({ icon: Icon, label, value }: { icon: React.ElementType; label:
   );
 }
 
+function ChangePasswordCard({ userId }: { userId: number }) {
+  const updateUser = useUpdateUser();
+  const { toast } = useToast();
+  const [form, setForm] = useState({ current: "", newPw: "", confirm: "" });
+  const [show, setShow] = useState({ current: false, newPw: false, confirm: false });
+  const [loading, setLoading] = useState(false);
+
+  const toggle = (field: keyof typeof show) =>
+    setShow(prev => ({ ...prev, [field]: !prev[field] }));
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (form.newPw !== form.confirm) {
+      toast({ title: "Passwords don't match", variant: "destructive" });
+      return;
+    }
+    if (form.newPw.length < 6) {
+      toast({ title: "Password must be at least 6 characters", variant: "destructive" });
+      return;
+    }
+    setLoading(true);
+    try {
+      await updateUser.mutateAsync({ id: userId, data: { password: form.newPw } });
+      toast({ title: "Password updated successfully" });
+      setForm({ current: "", newPw: "", confirm: "" });
+    } catch {
+      toast({ title: "Failed to update password", variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Card className="md:col-span-3 border-card-border bg-card">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-base flex items-center gap-2">
+          <Lock className="w-4 h-4 text-primary" />
+          Change Password
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {(["current", "newPw", "confirm"] as const).map((field, i) => {
+            const labels = { current: "Current Password", newPw: "New Password", confirm: "Confirm New Password" };
+            return (
+              <div key={field} className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground uppercase tracking-wide font-medium">{labels[field]}</Label>
+                <div className="relative">
+                  <Input
+                    type={show[field] ? "text" : "password"}
+                    value={form[field]}
+                    onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))}
+                    className="pr-10 bg-background/50 h-9 text-sm"
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => toggle(field)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {show[field] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+          <div className="md:col-span-3 flex justify-end pt-1">
+            <Button type="submit" disabled={loading || !form.newPw || !form.confirm} size="sm" className="px-6">
+              {loading ? "Updating…" : "Update Password"}
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function ProfilePage() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const updateUserMutation = useUpdateUser();
+  const { toast } = useToast();
 
   const initials = user?.name
     ? user.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
@@ -51,6 +213,20 @@ export default function ProfilePage() {
   const joinedDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
     : "—";
+
+  const handleSaveName = async (name: string) => {
+    if (!user) return;
+    await updateUserMutation.mutateAsync({ id: user.id, data: { name } });
+    updateUser({ name });
+    toast({ title: "Name updated" });
+  };
+
+  const handleSaveEmail = async (email: string) => {
+    if (!user) return;
+    await updateUserMutation.mutateAsync({ id: user.id, data: { email } });
+    updateUser({ email });
+    toast({ title: "Email updated" });
+  };
 
   return (
     <AppLayout>
@@ -62,6 +238,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Avatar card */}
         <Card className="md:col-span-1 border-card-border bg-card">
           <CardContent className="pt-8 pb-6 flex flex-col items-center text-center gap-4">
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-2xl font-bold text-white shadow-lg shadow-primary/25">
@@ -76,22 +253,28 @@ export default function ProfilePage() {
                 {ROLE_LABELS[user.role] ?? user.role}
               </span>
             )}
+            <p className="text-xs text-muted-foreground">Hover any field on the right to edit it</p>
           </CardContent>
         </Card>
 
+        {/* Editable details */}
         <Card className="md:col-span-2 border-card-border bg-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">Account Details</CardTitle>
           </CardHeader>
           <CardContent className="divide-y divide-border">
-            <InfoRow icon={User} label="Full Name" value={user?.name ?? "—"} />
-            <InfoRow icon={Mail} label="Email Address" value={user?.email ?? "—"} />
-            <InfoRow icon={Shield} label="Role" value={ROLE_LABELS[user?.role ?? ""] ?? user?.role ?? "—"} />
-            <InfoRow icon={Building2} label="Company ID" value={user?.companyId != null ? `#${user.companyId}` : "—"} />
-            <InfoRow icon={Calendar} label="Member Since" value={joinedDate} />
+            <EditableField icon={User} label="Full Name" value={user?.name ?? ""} onSave={handleSaveName} />
+            <EditableField icon={Mail} label="Email Address" value={user?.email ?? ""} onSave={handleSaveEmail} type="email" />
+            <ReadOnlyField icon={Shield} label="Role" value={ROLE_LABELS[user?.role ?? ""] ?? user?.role ?? "—"} />
+            <ReadOnlyField icon={Building2} label="Company ID" value={user?.companyId != null ? `#${user.companyId}` : "—"} />
+            <ReadOnlyField icon={Calendar} label="Member Since" value={joinedDate} />
           </CardContent>
         </Card>
 
+        {/* Password change */}
+        {user && <ChangePasswordCard userId={user.id} />}
+
+        {/* Appearance */}
         <Card className="md:col-span-3 border-card-border bg-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">Appearance</CardTitle>
@@ -115,10 +298,7 @@ export default function ProfilePage() {
                   </p>
                 </div>
               </div>
-              <Switch
-                checked={theme === "dark"}
-                onCheckedChange={toggleTheme}
-              />
+              <Switch checked={theme === "dark"} onCheckedChange={toggleTheme} />
             </div>
             <Separator className="my-4" />
             <div className="flex items-center justify-between py-2">

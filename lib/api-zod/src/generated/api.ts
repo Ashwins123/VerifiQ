@@ -304,9 +304,11 @@ export const UpdateUserParams = zod.object({
 
 export const UpdateUserBody = zod.object({
   name: zod.string().optional(),
+  email: zod.string().email().optional(),
   role: zod.string().optional(),
   status: zod.string().optional(),
   companyId: zod.number().nullish(),
+  password: zod.string().optional(),
 });
 
 export const UpdateUserResponse = zod.object({

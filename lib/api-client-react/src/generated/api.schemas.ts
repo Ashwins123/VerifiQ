@@ -72,10 +72,12 @@ export interface UserInput {
 
 export interface UserUpdate {
   name?: string;
+  email?: string;
   role?: string;
   status?: string;
   /** @nullable */
   companyId?: number | null;
+  password?: string;
 }
 
 export interface DashboardStats {
