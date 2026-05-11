@@ -5,6 +5,7 @@
  * VerifiQ BGV Platform API
  * OpenAPI spec version: 0.1.0
  */
+import type { CheckDocument } from "./checkDocument";
 import type { VerificationCheckPriority } from "./verificationCheckPriority";
 import type { VerificationCheckStatus } from "./verificationCheckStatus";
 
@@ -20,6 +21,7 @@ export interface VerificationCheck {
   assignedTo?: string | null;
   /** @nullable */
   notes?: string | null;
+  documents?: CheckDocument[];
   /** @nullable */
   completedAt?: string | null;
   createdAt: string;

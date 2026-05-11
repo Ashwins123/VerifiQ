@@ -13,6 +13,7 @@ export * from "./candidate";
 export * from "./candidateInput";
 export * from "./candidateStatus";
 export * from "./candidateUpdate";
+export * from "./checkDocument";
 export * from "./checkInput";
 export * from "./checkType";
 export * from "./checkTypeCategory";

@@ -227,6 +227,14 @@ export interface CandidateUpdate {
   position?: string;
 }
 
+export interface CheckDocument {
+  name: string;
+  objectPath: string;
+  uploadedAt: string;
+  /** @nullable */
+  size?: number | null;
+}
+
 export type VerificationCheckStatus =
   (typeof VerificationCheckStatus)[keyof typeof VerificationCheckStatus];
 
@@ -260,6 +268,7 @@ export interface VerificationCheck {
   assignedTo?: string | null;
   /** @nullable */
   notes?: string | null;
+  documents?: CheckDocument[];
   /** @nullable */
   completedAt?: string | null;
   createdAt: string;
@@ -271,6 +280,7 @@ export interface CheckInput {
   priority: string;
   assignedTo?: string;
   notes?: string;
+  documents?: CheckDocument[];
 }
 
 export interface CheckUpdate {
@@ -278,6 +288,7 @@ export interface CheckUpdate {
   priority?: string;
   assignedTo?: string;
   notes?: string;
+  documents?: CheckDocument[];
 }
 
 export type CheckTypeCategory =

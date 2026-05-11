@@ -1322,6 +1322,19 @@ components:
         position:
           type: string
 
+    CheckDocument:
+      type: object
+      required: [name, objectPath, uploadedAt]
+      properties:
+        name:
+          type: string
+        objectPath:
+          type: string
+        uploadedAt:
+          type: string
+        size:
+          type: ["integer", "null"]
+
     # Verification Check
     VerificationCheck:
       type: object
@@ -1347,6 +1360,10 @@ components:
           type: ["string", "null"]
         notes:
           type: ["string", "null"]
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/CheckDocument"
         completedAt:
           type: ["string", "null"]
         createdAt:
@@ -1366,6 +1383,10 @@ components:
           type: string
         notes:
           type: string
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/CheckDocument"
 
     CheckUpdate:
       type: object
@@ -1378,6 +1399,10 @@ components:
           type: string
         notes:
           type: string
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/CheckDocument"
 
     # Check Types
     CheckType:

@@ -5,10 +5,12 @@
  * VerifiQ BGV Platform API
  * OpenAPI spec version: 0.1.0
  */
+import type { CheckDocument } from "./checkDocument";
 
 export interface CheckUpdate {
   status?: string;
   priority?: string;
   assignedTo?: string;
   notes?: string;
+  documents?: CheckDocument[];
 }

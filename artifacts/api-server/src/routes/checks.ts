@@ -18,6 +18,7 @@ async function fmt(c: typeof checksTable.$inferSelect) {
     priority: c.priority,
     assignedTo: c.assignedTo ?? null,
     notes: c.notes ?? null,
+    documents: (c.documents as unknown[]) ?? [],
     completedAt: c.completedAt?.toISOString() ?? null,
     createdAt: c.createdAt.toISOString(),
   };
@@ -42,10 +43,14 @@ router.get("/checks", async (req, res) => {
 
 router.post("/checks", async (req, res) => {
   try {
-    const { candidateId, checkTypeId, priority, assignedTo, notes } = req.body;
+    const { candidateId, checkTypeId, priority, assignedTo, notes, documents } = req.body;
     const [check] = await db.insert(checksTable).values({
-      candidateId: parseInt(candidateId), checkTypeId: parseInt(checkTypeId),
-      priority: priority ?? "medium", assignedTo, notes,
+      candidateId: parseInt(candidateId),
+      checkTypeId: parseInt(checkTypeId),
+      priority: priority ?? "medium",
+      assignedTo: assignedTo ?? null,
+      notes: notes ?? null,
+      documents: documents ?? [],
     }).returning();
     res.status(201).json(await fmt(check));
   } catch (err) {
@@ -69,8 +74,13 @@ router.get("/checks/:id", async (req, res) => {
 router.patch("/checks/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
-    const updateData = { ...req.body };
-    if (req.body.status === "completed") updateData.completedAt = new Date();
+    const { status, priority, assignedTo, notes, documents } = req.body;
+    const updateData: Record<string, unknown> = {};
+    if (status !== undefined) { updateData.status = status; if (status === "completed") updateData.completedAt = new Date(); }
+    if (priority !== undefined) updateData.priority = priority;
+    if (assignedTo !== undefined) updateData.assignedTo = assignedTo;
+    if (notes !== undefined) updateData.notes = notes;
+    if (documents !== undefined) updateData.documents = documents;
     const [check] = await db.update(checksTable).set(updateData).where(eq(checksTable.id, id)).returning();
     if (!check) { res.status(404).json({ error: "Not found" }); return; }
     res.json(await fmt(check));

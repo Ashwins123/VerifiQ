@@ -514,6 +514,16 @@ export const ListChecksResponseItem = zod.object({
   priority: zod.enum(["low", "medium", "high", "critical"]),
   assignedTo: zod.string().nullish(),
   notes: zod.string().nullish(),
+  documents: zod
+    .array(
+      zod.object({
+        name: zod.string(),
+        objectPath: zod.string(),
+        uploadedAt: zod.string(),
+        size: zod.number().nullish(),
+      }),
+    )
+    .optional(),
   completedAt: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -528,6 +538,16 @@ export const CreateCheckBody = zod.object({
   priority: zod.string(),
   assignedTo: zod.string().optional(),
   notes: zod.string().optional(),
+  documents: zod
+    .array(
+      zod.object({
+        name: zod.string(),
+        objectPath: zod.string(),
+        uploadedAt: zod.string(),
+        size: zod.number().nullish(),
+      }),
+    )
+    .optional(),
 });
 
 /**
@@ -553,6 +573,16 @@ export const GetCheckResponse = zod.object({
   priority: zod.enum(["low", "medium", "high", "critical"]),
   assignedTo: zod.string().nullish(),
   notes: zod.string().nullish(),
+  documents: zod
+    .array(
+      zod.object({
+        name: zod.string(),
+        objectPath: zod.string(),
+        uploadedAt: zod.string(),
+        size: zod.number().nullish(),
+      }),
+    )
+    .optional(),
   completedAt: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -569,6 +599,16 @@ export const UpdateCheckBody = zod.object({
   priority: zod.string().optional(),
   assignedTo: zod.string().optional(),
   notes: zod.string().optional(),
+  documents: zod
+    .array(
+      zod.object({
+        name: zod.string(),
+        objectPath: zod.string(),
+        uploadedAt: zod.string(),
+        size: zod.number().nullish(),
+      }),
+    )
+    .optional(),
 });
 
 export const UpdateCheckResponse = zod.object({
@@ -587,6 +627,16 @@ export const UpdateCheckResponse = zod.object({
   priority: zod.enum(["low", "medium", "high", "critical"]),
   assignedTo: zod.string().nullish(),
   notes: zod.string().nullish(),
+  documents: zod
+    .array(
+      zod.object({
+        name: zod.string(),
+        objectPath: zod.string(),
+        uploadedAt: zod.string(),
+        size: zod.number().nullish(),
+      }),
+    )
+    .optional(),
   completedAt: zod.string().nullish(),
   createdAt: zod.string(),
 });
