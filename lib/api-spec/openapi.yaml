@@ -40,8 +40,56 @@ tags:
     description: Support tickets
   - name: pricing
     description: Pricing plans
+  - name: Storage
+    description: Object storage upload and serving endpoints.
 
 paths:
+  /storage/uploads/request-url:
+    post:
+      tags: [Storage]
+      operationId: requestUploadUrl
+      summary: Request a presigned URL for file upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadUrlRequest'
+      responses:
+        '200':
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadUrlResponse'
+        '400':
+          description: Missing or invalid required fields.
+        '500':
+          description: Failed to generate upload URL.
+  /storage/objects/{objectPath}:
+    get:
+      tags: [Storage]
+      operationId: getStorageObject
+      summary: Serve an object entity from PRIVATE_OBJECT_DIR
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Object content streamed.
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Object not found.
+        '500':
+          description: Failed to serve object.
+
   /healthz:
     get:
       operationId: healthCheck
@@ -1011,6 +1059,8 @@ components:
         status:
           type: string
           enum: [active, inactive, suspended]
+        avatarUrl:
+          type: ["string", "null"]
         lastLogin:
           type: ["string", "null"]
         createdAt:
@@ -1031,6 +1081,37 @@ components:
         companyId:
           type: ["integer", "null"]
 
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        size:
+          type: integer
+          minimum: 1
+        contentType:
+          type: string
+          minLength: 1
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
+        metadata:
+          $ref: '#/components/schemas/UploadUrlRequest'
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
     UserUpdate:
       type: object
       properties:
@@ -1047,6 +1128,8 @@ components:
           type: ["integer", "null"]
         password:
           type: string
+        avatarUrl:
+          type: ["string", "null"]
 
     # Dashboard
     DashboardStats:

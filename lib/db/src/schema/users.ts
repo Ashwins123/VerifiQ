@@ -10,6 +10,7 @@ export const usersTable = pgTable("users", {
   role: text("role").notNull().default("hr_manager"),
   companyId: integer("company_id"),
   status: text("status").notNull().default("active"),
+  avatarUrl: text("avatar_url"),
   lastLogin: timestamp("last_login"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

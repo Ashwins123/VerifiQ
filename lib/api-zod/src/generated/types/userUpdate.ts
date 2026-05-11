@@ -14,4 +14,6 @@ export interface UserUpdate {
   /** @nullable */
   companyId?: number | null;
   password?: string;
+  /** @nullable */
+  avatarUrl?: string | null;
 }

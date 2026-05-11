@@ -19,6 +19,8 @@ export interface User {
   companyName?: string | null;
   status: UserStatus;
   /** @nullable */
+  avatarUrl?: string | null;
+  /** @nullable */
   lastLogin?: string | null;
   createdAt: string;
 }

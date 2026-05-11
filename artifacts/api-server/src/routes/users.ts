@@ -20,6 +20,7 @@ function fmt(u: typeof usersTable.$inferSelect, companyName?: string | null) {
     companyId: u.companyId ?? null,
     companyName: companyName ?? null,
     status: u.status,
+    avatarUrl: u.avatarUrl ?? null,
     lastLogin: u.lastLogin?.toISOString() ?? null,
     createdAt: u.createdAt.toISOString(),
   };

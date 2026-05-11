@@ -8,6 +8,35 @@
 import * as zod from "zod";
 
 /**
+ * @summary Request a presigned URL for file upload
+ */
+
+export const RequestUploadUrlBody = zod.object({
+  name: zod.string().min(1),
+  size: zod.number().min(1),
+  contentType: zod.string().min(1),
+});
+
+export const RequestUploadUrlResponse = zod.object({
+  uploadURL: zod.string().url(),
+  objectPath: zod.string(),
+  metadata: zod
+    .object({
+      name: zod.string().min(1),
+      size: zod.number().min(1),
+      contentType: zod.string().min(1),
+    })
+    .optional(),
+});
+
+/**
+ * @summary Serve an object entity from PRIVATE_OBJECT_DIR
+ */
+export const GetStorageObjectParams = zod.object({
+  objectPath: zod.coerce.string(),
+});
+
+/**
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -38,6 +67,7 @@ export const LoginResponse = zod.object({
     companyId: zod.number().nullish(),
     companyName: zod.string().nullish(),
     status: zod.enum(["active", "inactive", "suspended"]),
+    avatarUrl: zod.string().nullish(),
     lastLogin: zod.string().nullish(),
     createdAt: zod.string(),
   }),
@@ -69,6 +99,7 @@ export const GetMeResponse = zod.object({
   companyId: zod.number().nullish(),
   companyName: zod.string().nullish(),
   status: zod.enum(["active", "inactive", "suspended"]),
+  avatarUrl: zod.string().nullish(),
   lastLogin: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -253,6 +284,7 @@ export const ListUsersResponseItem = zod.object({
   companyId: zod.number().nullish(),
   companyName: zod.string().nullish(),
   status: zod.enum(["active", "inactive", "suspended"]),
+  avatarUrl: zod.string().nullish(),
   lastLogin: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -291,6 +323,7 @@ export const GetUserResponse = zod.object({
   companyId: zod.number().nullish(),
   companyName: zod.string().nullish(),
   status: zod.enum(["active", "inactive", "suspended"]),
+  avatarUrl: zod.string().nullish(),
   lastLogin: zod.string().nullish(),
   createdAt: zod.string(),
 });
@@ -309,6 +342,7 @@ export const UpdateUserBody = zod.object({
   status: zod.string().optional(),
   companyId: zod.number().nullish(),
   password: zod.string().optional(),
+  avatarUrl: zod.string().nullish(),
 });
 
 export const UpdateUserResponse = zod.object({
@@ -326,6 +360,7 @@ export const UpdateUserResponse = zod.object({
   companyId: zod.number().nullish(),
   companyName: zod.string().nullish(),
   status: zod.enum(["active", "inactive", "suspended"]),
+  avatarUrl: zod.string().nullish(),
   lastLogin: zod.string().nullish(),
   createdAt: zod.string(),
 });

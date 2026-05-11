@@ -5,7 +5,7 @@ import { useLogout } from "@workspace/api-client-react";
 import {
   LayoutDashboard, Building2, Users, FileText, CheckSquare,
   ShieldCheck, Tag, UploadCloud, PieChart, Receipt, Wallet,
-  Activity, Bell, LifeBuoy, LogOut, Sun, Moon, UserCircle,
+  Activity, Bell, LifeBuoy, LogOut, Sun, Moon,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -46,6 +46,8 @@ export function Sidebar() {
     ? user.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2)
     : "??";
 
+  const avatarSrc = user?.avatarUrl ? `/api/storage${user.avatarUrl}` : null;
+
   return (
     <div className="w-64 bg-sidebar border-r border-sidebar-border flex flex-col h-screen fixed top-0 left-0">
       <div className="h-16 flex items-center px-6 border-b border-sidebar-border">
@@ -82,9 +84,17 @@ export function Sidebar() {
               : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
           }`}
         >
-          <div className="w-4 h-4 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-[8px] font-bold text-white shrink-0">
-            {initials}
-          </div>
+          {avatarSrc ? (
+            <img
+              src={avatarSrc}
+              alt="avatar"
+              className="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ring-primary/40"
+            />
+          ) : (
+            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-[8px] font-bold text-white shrink-0">
+              {initials}
+            </div>
+          )}
           <span className="truncate">{user?.name ?? "Profile"}</span>
         </Link>
 
